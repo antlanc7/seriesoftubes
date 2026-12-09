@@ -17,6 +17,7 @@ All notable changes to this project are documented here. The project follows
 - Home broadband now pays for the access network it rides: the last mile to each home keeps 40% of what homes pay, as Australia's wholesale network already did. A city has to be bigger to pay for its POP and its transit, and the city panel shows the access network's share under the revenue. Korea's ISPs wired their apartment blocks themselves, so Korean cities pay none.
 - Exchange ports in Johannesburg, Cape Town and Durban now cost what Brazil's do: the real exchange there charges no port fees.
 - The NOC now names cities whose users are waiting for a way out: cities with no transit of their own whose traffic leaves through transit in another city that is full. The city panel says the same, and the tutorial now says that a second city's users share your first city's transit, and that peering costs only the exchange port.
+- Transit now reaches content networks the way carriers really do: carriers meet the big content networks only at the big hubs, so outside them, content that is right in your city still travels to the nearest hub and back. At peak hours a little of the transit traffic to the big content networks also arrives late, most with the cheapest carrier. Peering or a cache in the city avoids both, and the city panel and the help say when it happens. (#564)
 
 ## [5.13.1] — 2026-12-07
 
