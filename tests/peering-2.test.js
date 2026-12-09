@@ -424,9 +424,9 @@ test('the value line matches the transit bill by hand, and the worth-it rule', (
   const { ev, errors } = load();
   fra(ev);
   const v = ev("pniVal('ggl','fra')");
-  const t = ev("(()=>{const t=S.transit[0];return {q:R.p95[t.id],per:transitPerG(NET[t.net],t.city,premOn(t))*S.priceMul,floor:PORT[t.tier].g*0.2}})()");
+  const t = ev("(()=>{const t=S.transit[0];return {q:R.p95[t.id],per:transitPerG(NET[t.net],t.city,premOn(t))*S.priceMul*R.txc[txKey(t)].vd,floor:PORT[t.tier].g*0.2}})()");
   assert.ok(v.t > 1 && v.ix === 0 && v.p === 0 && v.u < 1e-6, 'all of it over transit');
-  assert.ok(t.q - v.t > t.floor, 'above the commit, so each Gbps saved is the per-Gbps price');
+  assert.ok(t.q - v.t > t.floor, 'above the commit, so each Gbps saved is the per-Gbps price of the contract');
   assert.ok(Math.abs(v.saved - v.t * t.per) < 1e-6, 'saved = Gbps × transit price');
   assert.equal(v.cost, ev("PORT[1].pni"), 'a 100G PNI with Goggle (no fee, no per-G)');
   assert.equal(v.tier, 1, 'the smallest port Goggle accepts');

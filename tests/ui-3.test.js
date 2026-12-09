@@ -833,7 +833,7 @@ test('Transit: your ports first, then a short page of sellers; the lead folds be
   more.click();
   assert.equal(q(g, '.row').length, Math.min(all, have + 22), 'another page');
   // The explanation: gone from view, one tap on "?" away.
-  const lead = ev("tr('city_panel.pay_a_bigger_network_per_gbps')");
+  const lead = ev("tr('city_panel.pay_a_bigger_network_one_contract')");
   assert.ok(!q(g, '.scroll')[0].textContent.includes(lead));
   const hb = q(g, 'h3 .hb')[0];
   assert.equal(hb.getAttribute('aria-expanded'), 'false');
@@ -990,7 +990,7 @@ test('a new game keeps every explanation and has no "?" yet; short lists are nev
   const g = load(), { ev } = g;
   ev("ACT.start({});if(UI.pendGame)ACT.pitchSkip();S.cash=1e8;selectCity(S.home);ACT.tab({t:'up'})");
   assert.equal(q(g, '.hb').length, 0);
-  assert.ok(q(g, '.scroll')[0].textContent.includes(ev("tr('city_panel.pay_a_bigger_network_per_gbps')")));
+  assert.ok(q(g, '.scroll')[0].textContent.includes(ev("tr('city_panel.pay_a_bigger_network_one_contract')")));
   assert.equal(ev('pnN("x",8,6)'), 8, 'eight rows show whole: "more" would hide two');
   assert.equal(ev('pnN("x",9,6)'), 6);
   ev("ACT.tab({t:'links'})");

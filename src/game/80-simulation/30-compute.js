@@ -292,7 +292,7 @@ function computeMoney(R2,PX=null){
   if(S.roadm)C.optical+=osMoAll();
   C.links=S.links.reduce((a,l)=>a+(l.mo||0),0);
   C.nni=(S.nni||[]).reduce((a,x)=>a+nniMo(x),0);
-  const htd=histToday();C.transit=S.transit.reduce((a,t)=>{const q=p95(t,R2.useT[t.id]||0,htd);R2.p95[t.id]=q;return a+transitMo(t,q);},0);
+  const htd=histToday();for(const t of S.transit)R2.p95[t.id]=p95(t,R2.useT[t.id]||0,htd);R2.txc=txDeals(R2.p95);C.transit=S.transit.reduce((a,t)=>a+transitMo(t,R2.p95[t.id],R2.txc[txKey(t)]),0);
   C.ix=Object.keys(S.ixp).reduce((a,c)=>a+ixMo(c),0);
   C.pni=S.pni.reduce((a,p)=>a+pniMo(p,R2.usePni[p.id]||0),0);
   C.caches=cachesMo();

@@ -595,7 +595,7 @@ test('the intern is hired from customer level 2 (or with gates open), costs a mo
   ev("ACT.opsHire({id:'tracy'})");
   assert.equal(ev('S.ops.intern'), 'tracy');
   assert.equal(c0 - cash(ev), ev('INTERN_MO'), 'first month up front');
-  assert.equal(ev('R.costMo') - mo, ev('INTERN_MO'), 'then a monthly salary');
+  assert.ok(Math.abs(ev('R.costMo') - mo - ev('INTERN_MO')) < 1e-6, 'then a monthly salary');
   ev("ACT.opsFire();ACT.opsFire()");
   assert.equal(ev('S.ops.intern'), null);
   assert.deepEqual(errors, []);
