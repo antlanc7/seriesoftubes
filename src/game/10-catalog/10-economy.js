@@ -10,6 +10,11 @@ const POP_COST=20000, POP_MO=1500, EYE_RATE=150, CACHE_CAP=100, CACHE_MO=400, CA
    Peering) the Korean fee is the price of transit, so carriers keep their old list prices there. */
 const TX_MUL=5,txMul=()=>hyper()||scnRule('sender')?1:TX_MUL,
   txVol=g=>{if(hyper())return 1;const x=Math.max(g,1)/100;return x<=1?Math.min(1.5,x**-0.15):Math.max(0.75,x**-0.08);};
+// Home broadband rides an access network you rent: the last mile to each home (a wholesale fiber or copper line) keeps
+// this cut of every bill. Australia has its own (AU_WHOLESALE, or AU_LEVY on your own fibre).
+const ACCESS_CUT=0.4;
+// Korea's broadband grew up facilities-based: the ISPs wired the apartment blocks themselves, so there is no access network to rent.
+const accessCut=c=>CITY[c].kr?0:ACCESS_CUT;
 const DAY_MS=2500, ROUTER_COST=15000, ROUTER_MO=1500, GEN_COST=12000, GEN_MO=600, DIVERSE=1.4;
 const RU_BOX=40000, RU_BOX_MO=2000;
 const UAE_LIC=15000,KSA_LIC=25000;
